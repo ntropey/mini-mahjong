@@ -1,0 +1,12 @@
+{
+  "name": "@mahjong/website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mahjong Revisited static site: home page + the app copied to /play/",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node src/build.mjs && node src/check.mjs"
+  }
+}

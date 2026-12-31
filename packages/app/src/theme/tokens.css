@@ -1,0 +1,88 @@
+/* packages/app/src/theme/tokens.css
+   Mahjong Revisited · design tokens
+   Editorial remaster dialect — scholarly "parchment & print"
+*/
+
+/* Fonts (swap @import for local files when bundling offline) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:wght@600;800&display=swap');
+
+:root {
+  /* Palette — light (parchment & print) */
+  --color-bg: #F5F2EA;
+  --color-card: #FFFDF8;
+  --color-ink: #1C1B18;
+  --color-muted: #55524A;
+  --color-hairline: #D9D3C5;
+
+  /* Mahjong accent — violet, used sparingly */
+  --accent: #A855F7;
+  --accent-tint: #F1EAFB;
+  --accent-contrast: #5B21B6;
+
+  /* Tile surface */
+  --tile-face: var(--color-card);
+  --tile-border: var(--color-hairline);
+  --tile-bevel-light: rgba(255, 255, 255, 0.70);
+  --tile-bevel-dark: rgba(0, 0, 0, 0.09);
+  --tile-drop-shadow: rgba(0, 0, 0, 0.12);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-tile: 8px;
+
+  /* Tile geometry */
+  --tile-size: 48px;
+  --tile-aspect: 1.32;
+  --tile-gap: 8px;
+
+  /* Safe-area padding (iPhone notch / home indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Fonts */
+  --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Dark — manual `.dark` class or system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15171B;
+    --color-card: #1D2026;
+    --color-ink: #ECE8DF;
+    --color-muted: #9A938A;
+    --color-hairline: #2A2E35;
+    --accent: #C084FC;
+    --accent-tint: #3B1066;
+    --accent-contrast: #E9D5FF;
+    --tile-bevel-light: rgba(255, 255, 255, 0.10);
+    --tile-bevel-dark: rgba(0, 0, 0, 0.50);
+    --tile-drop-shadow: rgba(0, 0, 0, 0.55);
+  }
+}
+.dark {
+  --color-bg: #15171B;
+  --color-card: #1D2026;
+  --color-ink: #ECE8DF;
+  --color-muted: #9A938A;
+  --color-hairline: #2A2E35;
+  --accent: #C084FC;
+  --accent-tint: #3B1066;
+  --accent-contrast: #E9D5FF;
+  --tile-bevel-light: rgba(255, 255, 255, 0.10);
+  --tile-bevel-dark: rgba(0, 0, 0, 0.50);
+  --tile-drop-shadow: rgba(0, 0, 0, 0.55);
+}

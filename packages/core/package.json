@@ -1,0 +1,18 @@
+{
+  "name": "@mahjong/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mahjong Revisited engine: tile deck, half-offset board geometry, solvable reverse-play generator, and game state (pure TypeScript, no DOM/Node APIs)",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "vitest": "^5.0.5"
+  }
+}
