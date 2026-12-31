@@ -37,7 +37,7 @@ export function TileButton({ tile, cellKey, free, selected, hint, theme, size, x
         top: y,
         width: size,
         height: size,
-        zIndex: z * 100 + 1,
+        zIndex: z + 1,
       }}
       aria-label={`${rank} ${suit}`}
       aria-pressed={selected}
