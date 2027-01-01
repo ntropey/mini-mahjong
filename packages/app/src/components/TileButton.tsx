@@ -8,7 +8,8 @@ interface Props {
   selected: boolean;
   hint: boolean;
   theme: string;
-  size: number;
+  width: number;
+  height: number;
   x: number; // pixel left
   y: number; // pixel top
   z: number; // layer (drives z-index)
@@ -21,7 +22,7 @@ function faceProps(tile: Tile): { suit: MahjongSuit; rank: number; group: Mahjon
   return { suit: tile.suit as MahjongSuit, rank: tile.rank, group: null };
 }
 
-export function TileButton({ tile, cellKey, free, selected, hint, theme, size, x, y, z, onTap }: Props) {
+export function TileButton({ tile, cellKey, free, selected, hint, theme, width, height, x, y, z, onTap }: Props) {
   const { suit, rank, group } = faceProps(tile);
   const classes = ['tile'];
   classes.push(free ? 'tile--free' : 'tile--blocked');
@@ -35,8 +36,8 @@ export function TileButton({ tile, cellKey, free, selected, hint, theme, size, x
         position: 'absolute',
         left: x,
         top: y,
-        width: size,
-        height: size,
+        width,
+        height,
         zIndex: z + 1,
       }}
       aria-label={`${rank} ${suit}`}
@@ -48,7 +49,7 @@ export function TileButton({ tile, cellKey, free, selected, hint, theme, size, x
         rank={rank}
         group={group}
         theme={theme === 'simple' ? 'simple' : 'classic'}
-        size={Math.max(size * 0.78, 12)}
+        size={Math.max(Math.min(width, height) * 0.78, 12)}
       />
     </button>
   );

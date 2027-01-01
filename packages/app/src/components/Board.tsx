@@ -3,6 +3,10 @@ import type { CellKey, GameState } from '@mahjong/core';
 import { cellKey, isFree, occupiedSet, layoutBounds } from '@mahjong/core';
 import { TileButton } from './TileButton';
 
+const TILE_ASPECT = 1.32;
+const MIN_TILE_W = 32;
+const MAX_TILE_W = 56;
+
 interface Props {
   state: GameState;
   theme: string;
@@ -31,20 +35,35 @@ export function Board({ state, theme, selected, hintPair, onTap }: Props) {
 
   const unitsX = bounds.maxX + 1 + bounds.maxZ * 0.5;
   const unitsY = bounds.maxY + 1 + bounds.maxZ * 0.5;
-  const pad = 10;
+  const pad = 4;
   const fallback = typeof window !== 'undefined' ? window.innerWidth : 360;
   const availW = view.w > 0 ? view.w : fallback;
   const availH = view.h > 0 ? view.h : fallback;
-  const tileSize = Math.max(
-    10,
-    Math.floor(Math.min((availW - pad * 2) / unitsX, (availH - pad * 2) / unitsY)),
-  );
-  const boardW = unitsX * tileSize;
-  const boardH = unitsY * tileSize;
+  const fitW = (availW - pad * 2) / unitsX;
+  const fitH = (availH - pad * 2) / (unitsY * TILE_ASPECT);
+  const tileW = Math.max(MIN_TILE_W, Math.min(MAX_TILE_W, Math.floor(Math.min(fitW, fitH))));
+  const tileH = Math.round(tileW * TILE_ASPECT);
+  const boardW = unitsX * tileW;
+  const boardH = unitsY * tileH;
+
+  const lastCenteredKey = useRef('');
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const key = `${state.layout}:${tileW}x${tileH}:${view.w}x${view.h}`;
+    if (lastCenteredKey.current === key) return;
+    lastCenteredKey.current = key;
+    requestAnimationFrame(() => {
+      const maxLeft = el.scrollWidth - el.clientWidth;
+      const maxTop = el.scrollHeight - el.clientHeight;
+      if (maxLeft > 0) el.scrollLeft = maxLeft / 2;
+      if (maxTop > 0) el.scrollTop = maxTop / 2;
+    });
+  }, [state.layout, tileW, tileH, view.w, view.h]);
 
   return (
     <div className="board-wrap" ref={wrapRef}>
-      <div className="board" style={{ position: 'relative', width: boardW, height: boardH }}>
+      <div className="board" style={{ position: 'relative', width: boardW, height: boardH, flex: '0 0 auto', margin: 'auto' }}>
         {state.cells.map((c) => {
           const key = cellKey(c.x, c.y, c.z);
           const tile = state.tiles[key];
@@ -61,9 +80,10 @@ export function Board({ state, theme, selected, hintPair, onTap }: Props) {
               selected={isSel}
               hint={isHint}
               theme={theme}
-              size={tileSize}
-              x={(c.x + c.z * 0.5) * tileSize}
-              y={(c.y + c.z * 0.5) * tileSize}
+              width={tileW}
+              height={tileH}
+              x={(c.x + c.z * 0.5) * tileW}
+              y={(c.y + c.z * 0.5) * tileH}
               z={c.z}
               onTap={onTap}
             />

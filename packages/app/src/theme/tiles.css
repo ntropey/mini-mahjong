@@ -49,6 +49,12 @@
   transform: none;
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
 }
+@media (max-width: 480px) {
+  .tile--blocked {
+    opacity: 0.7;
+    filter: saturate(0.5);
+  }
+}
 
 /* Selected tile — violet accent ring */
 .tile--selected {
@@ -64,6 +70,13 @@
 .tile--matched {
   outline: 2px solid var(--accent);
   background: var(--accent-tint);
+}
+
+.tile:active {
+  transform: scale(0.97);
+}
+.tile--free:active {
+  transform: translateY(-2px) scale(0.97);
 }
 .tile--removing {
   animation: tileRemove 240ms ease-out forwards;
